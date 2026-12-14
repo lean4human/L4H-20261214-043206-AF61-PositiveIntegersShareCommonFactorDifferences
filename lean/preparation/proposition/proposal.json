@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $k$",
+      "id": "positive-k",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "one can find $k$ distinct positive integers $N_1<\\cdots<N_k$",
+      "id": "distinct-positive-integers",
+      "lean_fragment": "∃ Ns : Finset ℕ,\n    (∀ n ∈ Ns, 1 ≤ n) ∧\n    Ns.card = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, its factor-difference set is\n\\[\nD(n)=\\{\\,|a-b| : a,b\\in\\mathbb{Z}_{>0},\\ ab=n\\,\\}.\n\\]",
+      "id": "factor-difference-definition",
+      "lean_fragment": "∃ a b : ℕ,\n      n = a * b ∧ (d : ℤ) = |(a : ℤ) - (b : ℤ)|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose factor-difference sets have at least $k$ elements in common.\n\\[\n\\left|\\bigcap_{i=1}^{k} D(N_i)\\right|\\ge k.\n\\]",
+      "id": "shared-differences",
+      "lean_fragment": "k ≤ Set.ncard {d : ℕ | ∀ n ∈ Ns, ∃ a b : ℕ,\n      n = a * b ∧ (d : ℤ) = |(a : ℤ) - (b : ℤ)|}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $k$，都能找到 $k$ 个互不相同的正整数 $N_1<\\cdots<N_k$，使它们的因子差集至少有 $k$ 个公共元素。\n\\[\n\\left|\\bigcap_{i=1}^{k}D(N_i)\\right|\\ge k.\n\\]",
+      "id": "zh-statement",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k →\n  ∃ Ns : Finset ℕ,\n    (∀ n ∈ Ns, 1 ≤ n) ∧\n    Ns.card = k ∧\n    k ≤ Set.ncard {d : ℕ | ∀ n ∈ Ns, ∃ a b : ℕ,\n      n = a * b ∧ (d : ℤ) = |(a : ℤ) - (b : ℤ)|}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对正整数 $n$，定义它的因子差集为\n\\[\nD(n)=\\{\\,|a-b| : a,b\\in\\mathbb{Z}_{>0},\\ ab=n\\,\\}.\n\\]\n每个差值只计一次。两个因子可以相等，因此 $0\\in D(n)$ 当且仅当 $n$ 是完全平方数。",
+      "id": "zh-set-and-zero",
+      "lean_fragment": "{d : ℕ | ∀ n ∈ Ns, ∃ a b : ℕ,\n      n = a * b ∧ (d : ℤ) = |(a : ℤ) - (b : ℤ)|}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-630604f2f607ba85ffe2a377c224c8a0b3564ef1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition spells out exactly how many integers are chosen and how a difference qualifies for the common set. It includes zero when all the chosen integers admit equal factors, and it gives one precise proposition for a proof or disproof.",
+      "credit": "Paul Erdős and Moshe Rosenfeld posed the question in August 1995 and published it as Conjecture 1 in 1997. Their paper proves the two-integer case and credits Barry Guiduli with examples that settle the three-integer existence case. Jorge Jiménez-Urroz later treated the three-integer case, and Andrew Bremner established the four-integer case.",
+      "motivation": "Erdős and Rosenfeld ask whether the number of distinct positive integers and the number of factor differences shared by all of them can grow together. In their 1997 paper, the question arose from constructing point sets with many odd integral distances.",
+      "statement": "For every positive integer $k$, one can find $k$ distinct positive integers $N_1<\\cdots<N_k$ whose factor-difference sets have at least $k$ elements in common.\n\\[\n\\left|\\bigcap_{i=1}^{k} D(N_i)\\right|\\ge k.\n\\]",
+      "title": "Erdős and Rosenfeld’s conjecture on common factor differences"
+    },
+    "zh": {
+      "contribution": "Lean 命题明确了所选整数的个数和一个差值进入公共集合的条件。它允许在各整数均能分解为两个相等因子时计入零，并给出可供证明或否证的同一命题。",
+      "credit": "Paul Erdős 和 Moshe Rosenfeld 于 1995 年 8 月提出问题，并于 1997 年发表为猜想 1。原文证明了两个整数的情形，并记载 Barry Guiduli 已给出三个整数情形的见证。Jorge Jiménez-Urroz 后来研究了三个整数情形，Andrew Bremner 证明了四个整数情形。",
+      "motivation": "埃尔德什与罗森菲尔德询问，能否同时增大一组互异正整数的个数，以及它们共有的因子差个数。这一问题源于构造具有许多奇整数距离的平面点集。",
+      "statement": "对每个正整数 $k$，都能找到 $k$ 个互不相同的正整数 $N_1<\\cdots<N_k$，使它们的因子差集至少有 $k$ 个公共元素。\n\\[\n\\left|\\bigcap_{i=1}^{k}D(N_i)\\right|\\ge k.\n\\]",
+      "title": "埃尔德什与罗森菲尔德的公共因子差集猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-043206-AF61-PositiveIntegersShareCommonFactorDifferences",
+  "review_scope": {
+    "boundary_cases": "k=1 可选 1，以因子对 1、1 实现 0。k=0 无需见证。重复元素不增加任何一个集合的基数，差值 0 共用当且仅当所选整数全为平方。",
+    "correspondence": {
+      "conclusion": "在这一组整数的全部因子差集的交集中，存在至少 k 个相异的差值。原刊的 ≥ 写成 Lean 的 k ≤，计数对象和方向都一致。",
+      "correspondence": "对 Finset 排序得到原问的严格递增列，从严格递增列取 Finset 则保留恰好 k 个成员。展开 D 与交集的成员条件得到目标的集合谓词。",
+      "definitions": "D(n) 是 n 的正因子对绝对差所成的集合。n≥1 时两个负因子可同时反号，仍给出同一非负差。整数绝对值及自然数 d 共同保留定义。",
+      "hypotheses": "外层 k≥1，存在组内所有 n≥1 且组的基数等于 k。原刊说 integers，正的因子差集定义域由全文用法、E885 冻结索引对 n≥1 的明写以及固定参考声明共同确证。",
+      "reviewer": "site-review--1c4MSu1oJRAfV2RPJznOef09N70X-rg6IlvC7TnpLM",
+      "scope": "在 k≥1 的范围内，证明目标就为每个 k 给出某组满足下界的见证。否证目标就给出某个正整数 k，并排除该 k 下每一组恰好 k 个互异正整数达到交集下界的可能。 第 3 节的两整数多差值提问与第 4 节关于单个整数的小差值、近平方根因子和阶乘最小差的提问有独立范围。",
+      "source_statement": "Erdős 与 Rosenfeld 的 Acta Arithmetica 79(4) 期刊版第 353 页第 2 节提出问题，第 355 页第 3 节猜想 1 用同样的正 k、严格递增 k 项与交集下界重述全称命题。"
+    },
+    "dependencies": "冻结文件只导入 Mathlib 并定义 wishpool_target_prop。文本语义审核使用自然数乘法、整数绝对值、Finset 和有限集合基数。固定外部声明仅作对照。题仓后续必需 CI 和同次产物负责验证实际提交。",
+    "domains": "k 与所选 n 取正自然数，因子 a、b 由正乘积约束为正自然数，d 可取零。差在整数内做减法和绝对值，再以非负自然数作为集合元素。",
+    "nonvacuity": "Ns.card = k≥1 确保组内有 n₀。共同差集包含于 D(n₀) 且 D(n₀) 包含于有限区间 [0,n₀]。正 k 时空交集必定达不到下界。",
+    "preparer": "site-publication-630604f2f607ba85ffe2a377c224c8a0b3564ef1",
+    "reviewer": "site-review--1c4MSu1oJRAfV2RPJznOef09N70X-rg6IlvC7TnpLM",
+    "source_sha256": "a8e25f2034bb3d443df511d8b1e20ae1cecaf15be590b7a6cf6b538ef82c06df",
+    "target_digest": "a802abee3122ab144e7abcabd2c04d921951dea845440c3991e84f5d1c076280"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Moshe Rosenfeld"
+    ],
+    "locator": "Erdős and Rosenfeld, The factor-difference set of integers, Acta Arithmetica 79, no. 4 (1997), Section 3, Conjecture 1, p. 355. The initial question and its date appear in Section 2, p. 353.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Moshe Rosenfeld posed the question in August 1995. Their paper proves the two-integer case and credits Barry Guiduli for examples of three integers sharing four differences. Jorge Jiménez-Urroz studied the three-integer case. Andrew Bremner established the four-integer case.",
+    "revision": "630604f2f607ba85ffe2a377c224c8a0b3564ef1",
+    "sha256": "a8e25f2034bb3d443df511d8b1e20ae1cecaf15be590b7a6cf6b538ef82c06df"
+  },
+  "source_digest": "a8e25f2034bb3d443df511d8b1e20ae1cecaf15be590b7a6cf6b538ef82c06df",
+  "sources": {
+    "README.md": {
+      "sha256": "a8e25f2034bb3d443df511d8b1e20ae1cecaf15be590b7a6cf6b538ef82c06df"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ k : ℕ, 1 ≤ k →\n  ∃ Ns : Finset ℕ,\n    (∀ n ∈ Ns, 1 ≤ n) ∧\n    Ns.card = k ∧\n    k ≤ Set.ncard {d : ℕ | ∀ n ∈ Ns, ∃ a b : ℕ,\n      n = a * b ∧ (d : ℤ) = |(a : ℤ) - (b : ℤ)|}\n)\n",
+    "state": "preparing",
+    "target_digest": "a802abee3122ab144e7abcabd2c04d921951dea845440c3991e84f5d1c076280"
+  },
+  "target_id": "proposition"
+}

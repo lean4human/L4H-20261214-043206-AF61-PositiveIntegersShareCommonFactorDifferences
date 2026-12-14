@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k=0 时前提为假，因此无需解释空组的交集。k=1 在范围内，可取整数 1，用 1 乘 1 得到共同差 0。",
+      "clause": "positive-k",
+      "conclusion": "对每个固定的正 k 必须同时满足见证的大小和公共差值下界，所用阈值都是这个 k。",
+      "definitions": "Lean 的 ℕ 含零，条件 1 ≤ k 所挑出的自然数与题面中的正整数逐一对应。",
+      "dependencies": "自然数及其次序来自 Mathlib。该量词层没有上游结论作前提，也没有把某个有限上界引入定义。",
+      "hypotheses": "1 ≤ k 是该次全称实例的前提，另一个正性条件只约束存在见证中的成员。",
+      "nonvacuity": "对任意 k≥1，前提可成立，且由基数等式强制见证非空。只验证某个固定 k 无法满足全称结论。",
+      "quantifiers": "对所有自然数 k 引入外层全称量词，随后在 1 ≤ k 的前提下要求存在见证。第 353 页原问和第 355 页猜想 1 都说 every positive integer。",
+      "scope_and_credit": "1997 年原刊第 355 页把任意正 k 的提问列为猜想 1。固定 Formal Conjectures 主声明复述同一范围，其证明体为 sorry。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "整数 1 允许成为成员，整数 0 不允许。重复填入一个正整数也不能增加 Finset 的基数。",
+      "clause": "distinct-positive-integers",
+      "conclusion": "Ns.card = k 规定恰好 k 个互异正整数。对集合排序既不改变成员，也不改变这些成员的差集交集。",
+      "definitions": "Finset 自动去重。将成员排序得到严格递增的 N₁ 到 Nₖ，反向从严格递增的列表取其成员集合。",
+      "dependencies": "Mathlib 的 Finset 基数和自然数全序给出有限集合与递增列的互换。无需假定命题 3.2 给出的数能满足任意交集下界。",
+      "hypotheses": "每个 n 都须满足 1 ≤ n。原刊写 integers，因子差集在正整数上的使用及 E885 指明 n≥1 支持此处的定义域。",
+      "nonvacuity": "纯选数条件对每个正 k 可满足，例如取从 1 到 k 的集合。猜想额外要求这组数共享至少 k 个差值。",
+      "quantifiers": "存在 Finset 位于固定 k 的全称量词内部。括号内的 ∀ n ∈ Ns 约束这同一组的每个成员。",
+      "scope_and_credit": "原刊第 355 页猜想 1 要求严格递增的 k 项。紧邻的命题 3.2 也选 k 项，但只给固定的两个共同差值的下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "因子 1 可以使用，且不要求 a 与 b 有序或不同。交换它们产生同一个 d，相等时产生零差。",
+      "clause": "factor-difference-definition",
+      "conclusion": "任一满足乘积与绝对差条件的因子对都使 d 成为 D(n) 的成员。反向对任一集合成员，正因子和非负差都可用 ℕ 表示。",
+      "definitions": "等式 n = a * b 表示乘积分解。先把 a 和 b 转成整数再取差的绝对值，避免自然数减法截断。",
+      "dependencies": "目标只用 Mathlib 的自然数乘法、到整数的强制转换和整数绝对值。固定参考的 factorDifferenceSet 第 40–41 行采用同一谓词。",
+      "hypotheses": "a、b 量化于 ℕ。因为外层 n≥1 且 n=ab，任一因子为零都会使 n 为零，故两者都属于题面指定的正整数域。",
+      "nonvacuity": "每个 n≥1 至少有 1 与 n 这一对因子，给出差值 n−1。以乘积等式和正性约束可排除零因子见证。",
+      "quantifiers": "n 和待检验的 d 先由所在上下文固定，∃ a b 再选因子。因此同一个 d 可以对不同成员 n 使用不同的因子对。",
+      "scope_and_credit": "定义来自原刊第 353 页第 2 节。即使写入正 n 的两个负因子，同时取相反数也给出具有同一差值的两个正因子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "交集基数可以恰好为 k，也可以更大。若交集为空，基数为零，所以正 k 时该不等式失败。",
+      "clause": "shared-differences",
+      "conclusion": "k ≤ Set.ncard 将交集基数与选数时同一个 k 比较，符号方向对应显示公式的交集大小大于等于 k。",
+      "definitions": "集合构造将逐项交集展开为成员谓词，基数统计相异的 d。因子分解的次数和顺序不进入基数。",
+      "dependencies": "本目标用 Mathlib 的 Set.ncard。在固定参考中展开有限集合成员索引的双重交集，得到同一逐项全称谓词。",
+      "hypotheses": "k≥1 与 Ns.card = k 保证有成员 n₀。其每个正因子至多为 n₀，所以共同差集包含在有限区间从零到 n₀ 之内。",
+      "nonvacuity": "真实交集为有限集，Set.ncard 在这里是通常的有限基数。对 k=2，12 与 42 有共同差 1 和 11，可直接核算四组因子。",
+      "quantifiers": "集合枚举非负差值 d。一旦固定 d，∀ n ∈ Ns 要求组内每个 n 都存在一对因子实现这一同一差值。",
+      "scope_and_credit": "此下界来自第 355 页猜想 1。Guiduli 的三整数例子共享四个差，说明达到下界即可，超过下界同样满足命题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原文和两种语言都从 k=1 开始。n=1 可作该例见证，n=0 不可入选，允许共同差包含 0。",
+      "clause": "zh-statement",
+      "conclusion": "中文说「至少有 k 个公共元素」，与末尾的 k ≤ Set.ncard 同向。英文使用同样的两个计数以及同一个外层参数。",
+      "definitions": "用 Finset 的成员与严格递增列对应，用逐成员的因子差谓词表示显示公式中 i 从 1 到 k 的交集。",
+      "dependencies": "定义域、绝对差和有限基数都能直接读自当前 Mathlib 目标。双语题面的显示式按指定 KaTeX 分别渲染并逐式比对。",
+      "hypotheses": "中文同时保留 k 的正性及所选整数的正性，并明确成员互异。Lean 分别用蕴含前提、成员条件与 Finset 支持这三点。",
+      "nonvacuity": "两种语言都保留恰好 k 个成员及大小至少 k 的有限交集。一个失败的候选集合无法否证其中的存在量词。",
+      "quantifiers": "中文的「每个」限定正 k，「都能找到」随该 k 选择 Ns，「公共」要求每个被计数的 d 对所有所选成员成立。",
+      "scope_and_credit": "中文版翻译第 355 页猜想 1，而第 358 页关于近平方根因子和阶乘最小差的独立提问有各自的对象与量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 允许因子对 1 与 1，得到零差。正整数 n 若非平方，则每个有效因子对差值都为正。",
+      "clause": "zh-set-and-zero",
+      "conclusion": "中文对 0 属于 D(n) 的说明在每个成员上成立。因此共同差集含零恰好在所选每个整数均为完全平方时成立。",
+      "definitions": "括号中的绝对值给出非负差，集合重复值只收一次。零差等价于 a=b，结合 ab=n 即 n 为完全平方。",
+      "dependencies": "这一边界依赖整数绝对值为零当且仅当其参数为零，以及从自然数到整数的转换保持相等。",
+      "hypotheses": "即使 a 和 b 的语法类型含零，Ns 的正性和乘积等式保证因子为正。平方根见证也必须是正整数。",
+      "nonvacuity": "平方数允许有零差和其他差。例如 4 的因子对 2 与 2、1 与 4 给出两种相异的差值 0 和 3。",
+      "quantifiers": "外层集合变量 d 是被计数的对象。组内每个 n 都可以选择自己的 a 和 b，中文 D(n) 的定义正好在每项上应用。",
+      "scope_and_credit": "零差说明是原刊第 353 页定义的直接推论。固定参考的三整数变体显式用相等因子构成共同零差。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "21fdbe9f23cb50c23aa52eecdcc2e5377ea19efc30c5a3ced014bbab8deaba4a",
+  "repository": "lean4human/L4H-20261214-043206-AF61-PositiveIntegersShareCommonFactorDifferences",
+  "reviewer_operation": "site-review--1c4MSu1oJRAfV2RPJznOef09N70X-rg6IlvC7TnpLM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定原刊第 353 页给出因子差集定义及 1995 年 8 月的原问，第 355 页给出猜想 1 的完整陈述。正整数解释得到该文第 4 节对因子和平方根的使用、固定 E885 页面 n≥1 的明确说明及同题固定 Lean 声明支持。冻结双语题面和 Lean 保留正 k、依赖 k 的一组恰好 k 个互异正整数、正因子乘积、绝对差、对同一差逐个成员取见证以及交集的有限基数下界。在 k≥1 的范围内，证明目标就为每个 k 给出某组满足下界的见证。否证目标就给出某个正整数 k，并排除该 k 下每一组恰好 k 个互异正整数达到交集下界的可能。 原刊的命题 3.2 涵盖 k=2，Guiduli 的例子已涵盖 k=3 的存在性，Bremner 的 2019 年结果涵盖 k=4。固定上游主声明体为 sorry，因此所核材料中的有限情形只说明相应 k 的肯定答案。",
+  "source_digest": "a8e25f2034bb3d443df511d8b1e20ae1cecaf15be590b7a6cf6b538ef82c06df",
+  "target_id": "proposition"
+}
