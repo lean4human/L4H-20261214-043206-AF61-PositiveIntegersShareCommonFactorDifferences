@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-043206-AF61-PositiveIntegersShareCommonFactorDifferences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a802abee3122ab144e7abcabd2c04d921951dea845440c3991e84f5d1c076280",
+      "source": {
+        "revision": "fc18ddae21bc2c91941ae090d2e4d1cb120bec22",
+        "path": "README.md",
+        "sha256": "dc06b40d08ff06ff2d838f74162c0bfcf417842b18929a485e712e226b0a9775",
+        "authors": [
+          "Paul Erdős",
+          "Moshe Rosenfeld"
+        ],
+        "locator": "Erdős and Rosenfeld, The factor-difference set of integers, Acta Arithmetica 79, no. 4 (1997), Section 3, Conjecture 1, p. 355. The initial question and its date appear in Section 2, p. 353.",
+        "prior_credit": "Paul Erdős and Moshe Rosenfeld posed the question in August 1995. Their paper proves the two-integer case and credits Barry Guiduli for examples of three integers sharing four differences. Jorge Jiménez-Urroz studied the three-integer case. Andrew Bremner established the four-integer case."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $k$, one can find $k$ distinct positive integers $N_1<\\cdots<N_k$ whose factor-difference sets have at least $k$ elements in common.\n\\[\n\\left|\\bigcap_{i=1}^{k} D(N_i)\\right|\\ge k.\n\\]",
+          "title": "Erdős and Rosenfeld’s conjecture on common factor differences",
+          "value": "The conjecture asks whether the number of distinct positive integers and the number of factor differences they all share can grow together. The formal target fixes both counts and specifies which factor pairs contribute a difference."
+        },
+        "zh": {
+          "statement": "对每个正整数 $k$，都能找到 $k$ 个互不相同的正整数 $N_1<\\cdots<N_k$，使它们的因子差集至少有 $k$ 个公共元素。\n\\[\n\\left|\\bigcap_{i=1}^{k}D(N_i)\\right|\\ge k.\n\\]",
+          "title": "埃尔德什与罗森菲尔德的公共因子差集猜想",
+          "value": "这一猜想问能否同时增大所选正整数的个数和它们共有的因子差个数。形式化目标明确了两种计数的关系，以及哪些因子对产生可计入的差值。"
+        }
+      }
+    }
+  }
 }
